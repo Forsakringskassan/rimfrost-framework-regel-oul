@@ -43,7 +43,7 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
       when(regelCommonDataStorage.getRegelCommonData(handlaggningId)).thenReturn(seedCommonData());
       HandlaggningException failure = new HandlaggningException(
             HandlaggningException.ErrorType.SERVICE_UNAVAILABLE, "service unavailable");
-      doThrow(failure).when(handlaggningAdapter).readHandlaggning(any(), any());
+      doThrow(failure).when(handlaggningAdapter).readHandlaggning(any(), eq(handlaggningId));
 
       assertThatThrownBy(() -> oulUppgiftService.updateUppgift(handlaggningId, OulTestData.seedUppgift()))
             .isInstanceOf(HandlaggningException.class)
