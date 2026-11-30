@@ -61,6 +61,8 @@ class OulUppgiftServiceCorrelationReadTest extends OulUppgiftServiceTestBase
       assertThat(result.oulUppgiftId()).isEqualTo(oulUppgiftId);
       assertThat(result.uppgift()).isEqualTo(commonData.uppgift());
       assertThat(result.cloudEventData()).isEqualTo(cloudEventData);
+      assertThat(result.handlaggningInstanceBaseUrl())
+            .isEqualTo(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL);
    }
 
    @Test

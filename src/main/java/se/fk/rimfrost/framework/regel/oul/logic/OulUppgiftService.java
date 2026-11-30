@@ -254,6 +254,7 @@ public class OulUppgiftService implements OulHandlerInterface
             .oulUppgiftId(commonData.oulUppgiftId())
             .uppgift(commonData.uppgift())
             .cloudEventData(cloudEventData)
+            .handlaggningInstanceBaseUrl(commonData.handlaggningInstanceBaseUrl())
             .build();
    }
 
