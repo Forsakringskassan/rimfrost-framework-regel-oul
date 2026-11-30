@@ -211,6 +211,24 @@ class OulUppgiftServiceCreateTest extends OulUppgiftServiceTestBase
    }
 
    @Test
+   @DisplayName("FROUL-FR-03.4: handlaggningInstanceBaseUrl från spec lagras i RegelCommonData — ej hårdkodad")
+   void createOulUppgift_should_persist_handlaggning_instance_base_url_from_spec() throws Exception
+   {
+      UUID handlaggningId = UUID.randomUUID();
+      Handlaggning handlaggning = OulTestData.handlaggning(handlaggningId, 1);
+      String expectedUrl = WireMockRegelOul.getWireMockServer().baseUrl();
+      OulUppgiftSpec spec = ImmutableOulUppgiftSpec.builder()
+            .from(OulTestData.oulUppgiftSpec(handlaggning, OulTestData.cloudEventData()))
+            .handlaggningInstanceBaseUrl(expectedUrl)
+            .build();
+
+      oulUppgiftService.createOulUppgift(spec);
+
+      assertThat(regelCommonDataStorage.getRegelCommonData(handlaggningId).handlaggningInstanceBaseUrl())
+            .isEqualTo(expectedUrl);
+   }
+
+   @Test
    @DisplayName("FROUL-FR-05.2: OUL-uppgift innehåller aktivitetId och processvyUrl i processInfo")
    void createOulUppgift_should_include_aktivitet_id_and_processvy_url_in_processInfo() throws Exception
    {

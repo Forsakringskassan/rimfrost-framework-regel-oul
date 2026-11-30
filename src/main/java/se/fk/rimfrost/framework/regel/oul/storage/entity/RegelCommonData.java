@@ -19,4 +19,7 @@ public interface RegelCommonData
 
    @Nullable
    UUID oulUppgiftId();
+
+   /** Per-request base URL for the handläggning service, carried from the incoming RegelDataRequest. */
+   String handlaggningInstanceBaseUrl();
 }

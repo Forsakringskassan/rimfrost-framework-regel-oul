@@ -49,6 +49,7 @@ class OulUppgiftServiceCorrelationReadTest extends OulUppgiftServiceTestBase
       RegelCommonData commonData = ImmutableRegelCommonData.builder()
             .uppgift(OulTestData.seedUppgift())
             .oulUppgiftId(oulUppgiftId)
+            .handlaggningInstanceBaseUrl(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL)
             .build();
 
       regelCommonDataStorage.setRegelCommonData(handlaggningId, commonData);
@@ -82,6 +83,7 @@ class OulUppgiftServiceCorrelationReadTest extends OulUppgiftServiceTestBase
       RegelCommonData commonData = ImmutableRegelCommonData.builder()
             .uppgift(OulTestData.seedUppgift())
             .oulUppgiftId(UUID.randomUUID())
+            .handlaggningInstanceBaseUrl(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL)
             .build();
 
       regelCommonDataStorage.setRegelCommonData(handlaggningId, commonData);

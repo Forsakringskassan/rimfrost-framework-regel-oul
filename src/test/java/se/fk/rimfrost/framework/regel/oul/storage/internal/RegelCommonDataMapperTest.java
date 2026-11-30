@@ -1,6 +1,8 @@
 package se.fk.rimfrost.framework.regel.oul.storage.internal;
 
 import org.junit.jupiter.api.BeforeEach;
+import se.fk.rimfrost.framework.regel.oul.helpers.OulTestData;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import se.fk.rimfrost.framework.handlaggning.model.ImmutableIdtyp;
 import se.fk.rimfrost.framework.handlaggning.model.ImmutableRegelutfall;
@@ -23,6 +25,19 @@ public class RegelCommonDataMapperTest
    void setup()
    {
       regelCommonDataMapper = new RegelCommonDataMapper();
+   }
+
+   @Test
+   @DisplayName("FROUL-FR-03.4: handlaggningInstanceBaseUrl bevaras vid mapping till entity och tillbaka")
+   void should_map_regel_common_data_to_entity_and_back_preserving_handlaggning_instance_base_url()
+   {
+      var expected = createRegelCommonData();
+      var handlaggningId = UUID.randomUUID();
+
+      var entity = regelCommonDataMapper.toEntity(handlaggningId, expected);
+      var actual = regelCommonDataMapper.toDomain(entity);
+
+      assertEquals(expected.handlaggningInstanceBaseUrl(), actual.handlaggningInstanceBaseUrl());
    }
 
    @Test
@@ -105,7 +120,11 @@ public class RegelCommonDataMapperTest
 
    private RegelCommonData createRegelCommonData()
    {
-      return ImmutableRegelCommonData.builder().oulUppgiftId(UUID.randomUUID()).uppgift(createUppgift()).build();
+      return ImmutableRegelCommonData.builder()
+            .oulUppgiftId(UUID.randomUUID())
+            .handlaggningInstanceBaseUrl(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL)
+            .uppgift(createUppgift())
+            .build();
    }
 
    private Uppgift createUppgift()

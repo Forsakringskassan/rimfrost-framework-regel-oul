@@ -30,6 +30,7 @@ import se.fk.rimfrost.framework.regel.logic.entity.ImmutableCloudEventData;
  */
 public final class OulTestData
 {
+   public static final String DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL = "https://handlaggning.example.com";
    public static final String DEFAULT_PROCESSVY_URL = "/process/vah";
    public static final String DEFAULT_UTFORAR_TYP = "PID";
    public static final String DEFAULT_UTFORAR_VARDE = "197001010000";
@@ -105,6 +106,7 @@ public final class OulTestData
    {
       return ImmutableOulUppgiftSpec.builder()
             .handlaggningId(handlaggning.id())
+            .handlaggningInstanceBaseUrl(WireMockRegelOul.getWireMockServer().baseUrl())
             .handlaggning(handlaggning)
             .cloudEventData(cloudEventData)
             .cloudEventAttributes(CloudEventAttributesMapper.toAttributes(cloudEventData))

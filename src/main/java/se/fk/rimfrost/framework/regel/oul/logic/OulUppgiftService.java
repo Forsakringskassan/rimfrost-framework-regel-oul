@@ -128,13 +128,14 @@ public class OulUppgiftService implements OulHandlerInterface
          HandlaggningUpdate handlaggningUpdate = createHandlaggningUpdate(
                spec.handlaggning(),
                uppgift);
-         updateHandlaggning(handlaggningUpdate, spec.cloudEventData());
+         updateHandlaggning(spec.handlaggningInstanceBaseUrl(), handlaggningUpdate, spec.cloudEventData());
 
          writeCloudEventData(spec.handlaggningId(), spec.cloudEventData());
 
          RegelCommonData commonData = ImmutableRegelCommonData.builder()
                .uppgift(uppgift)
                .oulUppgiftId(operativUppgift.getUppgiftId())
+               .handlaggningInstanceBaseUrl(spec.handlaggningInstanceBaseUrl())
                .build();
          writeRegelCommonData(spec.handlaggningId(), commonData);
       }
@@ -272,8 +273,6 @@ public class OulUppgiftService implements OulHandlerInterface
     */
    public void updateUppgift(UUID handlaggningId, Uppgift updatedUppgift) throws HandlaggningException
    {
-      Handlaggning handlaggning = handlaggningAdapter.readHandlaggning(handlaggningId);
-
       RegelCommonData commonData = regelCommonDataStorage.getRegelCommonData(handlaggningId);
       if (commonData == null)
       {
@@ -282,12 +281,16 @@ public class OulUppgiftService implements OulHandlerInterface
                handlaggningId));
       }
 
+      Handlaggning handlaggning = handlaggningAdapter.readHandlaggning(
+            commonData.handlaggningInstanceBaseUrl(), handlaggningId);
+
       regelCommonDataStorage.setRegelCommonData(handlaggningId, ImmutableRegelCommonData.builder()
             .from(commonData)
             .uppgift(updatedUppgift)
             .build());
 
-      handlaggningAdapter.updateHandlaggning(createHandlaggningUpdate(handlaggning, updatedUppgift));
+      handlaggningAdapter.updateHandlaggning(commonData.handlaggningInstanceBaseUrl(),
+            createHandlaggningUpdate(handlaggning, updatedUppgift));
    }
 
    /**
@@ -333,7 +336,8 @@ public class OulUppgiftService implements OulHandlerInterface
             return;
          }
          Uppgift uppgift = commonRegelData.uppgift();
-         Handlaggning handlaggning = getHandlaggning(oulStatus.handlaggningId(), cloudEventData);
+         Handlaggning handlaggning = getHandlaggning(commonRegelData.handlaggningInstanceBaseUrl(),
+               oulStatus.handlaggningId(), cloudEventData);
 
          Uppgift updatedUppgift = ImmutableUppgift.builder()
                .from(uppgift)
@@ -354,7 +358,7 @@ public class OulUppgiftService implements OulHandlerInterface
 
          writeRegelCommonData(oulStatus.handlaggningId(), updatedCommonRegelData);
 
-         updateHandlaggning(handlaggningUpdate, cloudEventData);
+         updateHandlaggning(commonRegelData.handlaggningInstanceBaseUrl(), handlaggningUpdate, cloudEventData);
       }
       catch (RuntimeException e)
       {
@@ -550,12 +554,12 @@ public class OulUppgiftService implements OulHandlerInterface
       }
    }
 
-   private Handlaggning getHandlaggning(UUID handlaggningId,
+   private Handlaggning getHandlaggning(String baseUrl, UUID handlaggningId,
          CloudEventData cloudEventData)
    {
       try
       {
-         return handlaggningAdapter.readHandlaggning(handlaggningId);
+         return handlaggningAdapter.readHandlaggning(baseUrl, handlaggningId);
       }
       catch (HandlaggningException e)
       {
@@ -568,12 +572,12 @@ public class OulUppgiftService implements OulHandlerInterface
       }
    }
 
-   private void updateHandlaggning(HandlaggningUpdate handlaggningUpdate,
+   private void updateHandlaggning(String baseUrl, HandlaggningUpdate handlaggningUpdate,
          CloudEventData cloudEventData)
    {
       try
       {
-         handlaggningAdapter.updateHandlaggning(handlaggningUpdate);
+         handlaggningAdapter.updateHandlaggning(baseUrl, handlaggningUpdate);
       }
       catch (HandlaggningException e)
       {

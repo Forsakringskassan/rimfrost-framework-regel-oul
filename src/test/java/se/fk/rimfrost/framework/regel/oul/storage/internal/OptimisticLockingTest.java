@@ -12,6 +12,7 @@ import java.util.UUID;
 import org.hibernate.StaleObjectStateException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import se.fk.rimfrost.framework.regel.oul.helpers.OulTestData;
 
 /**
  * Verifies that JPA optimistic locking is active on
@@ -93,6 +94,7 @@ class OptimisticLockingTest
       e.uppgiftSpecifikationId = UUID.randomUUID();
       e.uppgiftSpecifikationVersion = 1;
       e.oulUppgiftId = UUID.randomUUID();
+      e.handlaggningInstanceBaseUrl = OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL;
       return e;
    }
 }

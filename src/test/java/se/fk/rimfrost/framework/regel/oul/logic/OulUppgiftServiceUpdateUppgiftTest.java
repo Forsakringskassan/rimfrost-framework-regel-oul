@@ -65,6 +65,7 @@ class OulUppgiftServiceUpdateUppgiftTest extends OulUppgiftServiceTestBase
       regelCommonDataStorage.setRegelCommonData(handlaggningId, ImmutableRegelCommonData.builder()
             .uppgift(uppgift)
             .oulUppgiftId(UUID.fromString(WireMockRegelOul.DEFAULT_UPPGIFT_ID))
+            .handlaggningInstanceBaseUrl(WireMockRegelOul.getWireMockServer().baseUrl())
             .build());
    }
 

@@ -25,6 +25,7 @@ class RegelCommonDataMapper
       var entity = new RegelCommonDataEntity();
       entity.handlaggningId = handlaggningId;
       entity.oulUppgiftId = data.oulUppgiftId();
+      entity.handlaggningInstanceBaseUrl = data.handlaggningInstanceBaseUrl();
       mapUppgiftToEntity(data.uppgift(), entity);
       return entity;
    }
@@ -34,6 +35,7 @@ class RegelCommonDataMapper
       return ImmutableRegelCommonData.builder()
             .uppgift(mapUppgiftFromEntity(entity))
             .oulUppgiftId(entity.oulUppgiftId)
+            .handlaggningInstanceBaseUrl(entity.handlaggningInstanceBaseUrl)
             .build();
    }
 

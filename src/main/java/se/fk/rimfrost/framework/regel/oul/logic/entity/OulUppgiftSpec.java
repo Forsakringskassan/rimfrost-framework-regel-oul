@@ -25,6 +25,9 @@ public interface OulUppgiftSpec
    /** Handläggning the uppgift belongs to. */
    UUID handlaggningId();
 
+   /** Per-request base URL for the handläggning service, taken from the incoming RegelDataRequest. */
+   String handlaggningInstanceBaseUrl();
+
    /**
     * The current {@link Handlaggning} the uppgift is being added to. Supplied
     * by the consumer (which typically has already read it for its own logic —
