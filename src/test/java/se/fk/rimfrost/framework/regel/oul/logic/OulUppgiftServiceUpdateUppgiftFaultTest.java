@@ -2,6 +2,7 @@ package se.fk.rimfrost.framework.regel.oul.logic;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import io.quarkus.test.InjectMock;
