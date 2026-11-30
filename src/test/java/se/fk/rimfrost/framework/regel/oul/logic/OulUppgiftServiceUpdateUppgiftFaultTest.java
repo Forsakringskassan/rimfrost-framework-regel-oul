@@ -2,6 +2,7 @@ package se.fk.rimfrost.framework.regel.oul.logic;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import io.quarkus.test.InjectMock;
@@ -40,9 +41,10 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
    void updateUppgift_should_propagate_exception_when_read_handlaggning_fails() throws HandlaggningException
    {
       UUID handlaggningId = UUID.randomUUID();
+      when(regelCommonDataStorage.getRegelCommonData(handlaggningId)).thenReturn(seedCommonData());
       HandlaggningException failure = new HandlaggningException(
             HandlaggningException.ErrorType.SERVICE_UNAVAILABLE, "service unavailable");
-      doThrow(failure).when(handlaggningAdapter).readHandlaggning(handlaggningId);
+      doThrow(failure).when(handlaggningAdapter).readHandlaggning(any(), eq(handlaggningId));
 
       assertThatThrownBy(() -> oulUppgiftService.updateUppgift(handlaggningId, OulTestData.seedUppgift()))
             .isInstanceOf(HandlaggningException.class)
@@ -54,13 +56,12 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
    void updateUppgift_should_propagate_exception_when_update_handlaggning_fails() throws HandlaggningException
    {
       UUID handlaggningId = UUID.randomUUID();
-      when(handlaggningAdapter.readHandlaggning(handlaggningId))
+      when(regelCommonDataStorage.getRegelCommonData(handlaggningId)).thenReturn(seedCommonData());
+      when(handlaggningAdapter.readHandlaggning(any(), any()))
             .thenReturn(OulTestData.handlaggning(handlaggningId, 1));
-      when(regelCommonDataStorage.getRegelCommonData(handlaggningId))
-            .thenReturn(seedCommonData());
       HandlaggningException failure = new HandlaggningException(
             HandlaggningException.ErrorType.CONFLICT, "conflict");
-      doThrow(failure).when(handlaggningAdapter).updateHandlaggning(any());
+      doThrow(failure).when(handlaggningAdapter).updateHandlaggning(any(), any());
 
       assertThatThrownBy(() -> oulUppgiftService.updateUppgift(handlaggningId, OulTestData.seedUppgift()))
             .isInstanceOf(HandlaggningException.class)
@@ -72,8 +73,6 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
    void updateUppgift_should_propagate_exception_when_read_common_data_fails() throws HandlaggningException
    {
       UUID handlaggningId = UUID.randomUUID();
-      when(handlaggningAdapter.readHandlaggning(handlaggningId))
-            .thenReturn(OulTestData.handlaggning(handlaggningId, 1));
       RuntimeException failure = new RuntimeException("DB read failure");
       doThrow(failure).when(regelCommonDataStorage).getRegelCommonData(handlaggningId);
 
@@ -87,10 +86,9 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
    void updateUppgift_should_propagate_exception_when_write_common_data_fails() throws HandlaggningException
    {
       UUID handlaggningId = UUID.randomUUID();
-      when(handlaggningAdapter.readHandlaggning(handlaggningId))
+      when(regelCommonDataStorage.getRegelCommonData(handlaggningId)).thenReturn(seedCommonData());
+      when(handlaggningAdapter.readHandlaggning(any(), any()))
             .thenReturn(OulTestData.handlaggning(handlaggningId, 1));
-      when(regelCommonDataStorage.getRegelCommonData(handlaggningId))
-            .thenReturn(seedCommonData());
       RuntimeException failure = new RuntimeException("DB write failure");
       doThrow(failure).when(regelCommonDataStorage).setRegelCommonData(any(), any());
 
@@ -104,6 +102,7 @@ class OulUppgiftServiceUpdateUppgiftFaultTest
       return ImmutableRegelCommonData.builder()
             .uppgift(OulTestData.seedUppgift())
             .oulUppgiftId(UUID.randomUUID())
+            .handlaggningInstanceBaseUrl(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL)
             .build();
    }
 }

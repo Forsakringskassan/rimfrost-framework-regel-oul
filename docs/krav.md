@@ -74,8 +74,8 @@ underliggande ramverk upprepas inte.
 
 - **FROUL-FR-03.1** Ramverket ska lagra CloudEvent-attributen från den inkommande regelförfrågan
   persistent för korrelation under hela regelkörningens livscykel.
-- **FROUL-FR-03.4** Ramverket ska lagra `RegelCommonData` (uppgifts-ID och OUL:s uppgifts-ID)
-  persistent per handläggning.
+- **FROUL-FR-03.4** Ramverket ska lagra `RegelCommonData` (uppgifts-ID, OUL:s uppgifts-ID och
+  `handlaggningInstanceBaseUrl` från inkommande regelförfrågan) persistent per handläggning.
 - **FROUL-FR-03.5** Ramverket ska tillhandahålla en operation för att rensa samtliga lagrade
   korrelationsdata, processroutingdata och uppgiftsmetadata efter avslutad regelkörning.
 - **FROUL-FR-03.6** Rensningsoperationerna ska genomföras med bästa möjliga ansträngning —

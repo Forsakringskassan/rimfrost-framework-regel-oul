@@ -24,4 +24,7 @@ public interface OulCorrelationData
 
    /** The CloudEvent envelope from the originating regel request. */
    CloudEventData cloudEventData();
+
+   /** Per-request base URL for the handläggning service, from {@code RegelCommonData}. */
+   String handlaggningInstanceBaseUrl();
 }

@@ -111,6 +111,7 @@ class OulUppgiftServiceEndAndCleanupTest extends OulUppgiftServiceTestBase
       RegelCommonData regelCommonData = ImmutableRegelCommonData.builder()
             .uppgift(OulTestData.seedUppgift())
             .oulUppgiftId(UUID.fromString(WireMockRegelOul.DEFAULT_UPPGIFT_ID))
+            .handlaggningInstanceBaseUrl(OulTestData.DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL)
             .build();
       regelCommonDataStorage.setRegelCommonData(handlaggningId, regelCommonData);
 

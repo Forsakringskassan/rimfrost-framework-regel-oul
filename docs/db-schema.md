@@ -56,6 +56,7 @@ CREATE TABLE {prefix}_common_data (
     uppgift_regelutfall_varde     VARCHAR(255),
     uppgift_kommentar             VARCHAR,
     oul_uppgift_id                UUID,
+    handlaggning_instance_base_url VARCHAR NOT NULL,
     version                       BIGINT       NOT NULL DEFAULT 0,
     created_at                    TIMESTAMPTZ  NOT NULL,
     updated_at                    TIMESTAMPTZ  NOT NULL,

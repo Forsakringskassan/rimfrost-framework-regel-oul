@@ -38,6 +38,7 @@ final class StorageTestData
       var ts = OffsetDateTime.of(2026, 11, 19, 9, 24, 13, 392_798_000, ZoneOffset.ofHours(1)).plusMinutes(seed);
       return ImmutableRegelCommonData.builder()
             .oulUppgiftId(UUID.randomUUID())
+            .handlaggningInstanceBaseUrl("https://handlaggning-" + seed + ".example.com")
             .uppgift(ImmutableUppgift.builder()
                   .id(UUID.randomUUID())
                   .version(7 + seed)

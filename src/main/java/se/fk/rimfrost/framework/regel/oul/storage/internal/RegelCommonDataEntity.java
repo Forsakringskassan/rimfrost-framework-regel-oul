@@ -71,6 +71,9 @@ public class RegelCommonDataEntity
    @Column(name = "oul_uppgift_id")
    UUID oulUppgiftId;
 
+   @Column(name = "handlaggning_instance_base_url", nullable = false)
+   String handlaggningInstanceBaseUrl;
+
    @Version
    @Column(name = "version")
    long version;
