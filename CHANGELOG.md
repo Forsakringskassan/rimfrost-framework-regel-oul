@@ -2,6 +2,38 @@
 
 Changelog of rimfrost-framework-regel-oul.
 
+## 0.4.0 (2026-11-30)
+
+### Features
+
+-  Add missing eq import in OulUppgiftServiceUpdateUppgiftFaultTest ([2685c](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/2685cbe86b5b7c8) Ulf Slunga)  
+-  Expose handlaggningInstanceBaseUrl in OulCorrelationData ([cea23](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/cea23a7adc7473e) Ulf Slunga)  
+-  Persist and wire handlaggningInstanceBaseUrl, upgrade rimfrost-framework-regel to 1.7.1 ([c6357](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/c63578e66893eb6) Ulf Slunga)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([434fc](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/434fc822a40695a) renovate[bot])  
+### Other changes
+
+**Update src/test/resources/db/migration/oul/V001__framework_tables.sql**
+
+* Co-authored-by: larpersso &lt;254442132+larpersso@users.noreply.github.com&gt; 
+
+[c40cc](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/c40cc2e85c35976) Ulf Slunga *2026-11-30 15:18:22*
+
+**Update src/test/java/se/fk/rimfrost/framework/regel/oul/logic/OulUppgiftServiceUpdateUppgiftFaultTest.java**
+
+* Co-authored-by: larpersso &lt;254442132+larpersso@users.noreply.github.com&gt; 
+
+[231ec](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/231ecc3ba56032c) Ulf Slunga *2026-11-30 15:15:32*
+
+**Update docs/db-schema.md**
+
+* Co-authored-by: larpersso &lt;254442132+larpersso@users.noreply.github.com&gt; 
+
+[d8d20](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/d8d2072541a7a23) Ulf Slunga *2026-11-30 15:03:05*
+
+
 ## 0.3.4 (2026-11-24)
 
 ### Bug Fixes
