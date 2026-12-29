@@ -2,6 +2,24 @@
 
 Changelog of rimfrost-framework-regel-oul.
 
+## 0.5.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([32be7](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/32be76c8ef082be) Ulf Slunga)  
+
+### Bug Fixes
+
+-  **deps**  update dependency se.fk.rimfrost.framework.oul:rimfrost-framework-oul-adapter to v1.2.5 ([b05ba](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/b05ba34b8ee12be) renovate[bot])  
+-  bump rimfrost-framework-oul-adapter to 1.2.5 so the utförare typId is read from OUL 3.x (FKPOC-1669) ([ff455](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/ff455169c3f2c07) LisaWedin_Ductus)  
+-  **deps**  update dependency se.fk.rimfrost.framework.regel:rimfrost-framework-regel to v1.7.2 (#26) ([15b71](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/15b7143dfa539aa) renovate[bot])  
+
+### Dependency updates
+
+- update dependency org.awaitility:awaitility to v4.4.1 ([940b7](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/940b79b2dfd63a2) renovate[bot])  
+- update dependency org.wiremock:wiremock to v3.13.3 ([d927e](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/d927e1ca6bcbd65) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([dddd6](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/dddd63587b3e1f9) renovate[bot])  
+- update dependency org.awaitility:awaitility to v4.4.0 ([97190](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/971902a157af9b9) renovate[bot])  
 ## 0.4.0 (2026-11-30)
 
 ### Features
