@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-framework-regel-oul.
 
+## 0.5.2 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-regel to 1.8.1 ([3dde5](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/3dde57ae12bb0f3) Ulf Slunga)  
+
 ## 0.5.1 (2026-12-30)
 
 ### Bug Fixes
