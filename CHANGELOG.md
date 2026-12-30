@@ -2,6 +2,13 @@
 
 Changelog of rimfrost-framework-regel-oul.
 
+## 0.5.1 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-oul to 1.2.0, rimfrost-framework-regel to 1.8.0, rimfrost-framework-oul-adapter to 1.3.0, rimfrost-framework-referensdata-interface to 1.2.0 ([528ed](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/528edfde6ce3a53) Ulf Slunga)  
+-  **deps**  update dependency se.fk.rimfrost.framework.oul:rimfrost-framework-oul to v1.2.0 ([a49a2](https://github.com/Forsakringskassan/rimfrost-framework-regel-oul/commit/a49a2dc67e922c8) renovate[bot])  
+
 ## 0.5.0 (2026-12-29)
 
 ### Features
